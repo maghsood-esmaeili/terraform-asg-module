@@ -14,8 +14,10 @@ resource "aws_launch_configuration" "ASG_config" {
     security_groups = [ aws_security_group.instance.id ]
     user_data = templatefile("${path.module}/user-data.sh", {
         server_port = var.webserver_port_number
-        db_address = data.terraform_remote_state.db.outputs.address
-        db_port = data.terraform_remote_state.db.outputs.port
+        db_address = "127.0.0.1"
+        db_port = "3306"
+        # db_address = data.terraform_remote_state.db.outputs.address
+        # db_port = data.terraform_remote_state.db.outputs.port
     })
 
 }
